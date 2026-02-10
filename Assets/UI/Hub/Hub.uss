@@ -1,0 +1,229 @@
+/* Minimal, quiet, web-inspired dashboard style */
+
+* {
+    color: rgb(230, 234, 240);
+    unity-font-style: normal;
+    unity-font-size: 14px;
+}
+
+.app {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(12, 13, 17);
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.container {
+    max-width: 1080px;
+    width: 100%;
+    align-self: center;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.hero {
+    padding: 24px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.03);
+    flex-direction: column;
+    gap: 12px;
+}
+
+.heroBody {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.heroText {
+    flex-direction: column;
+    gap: 6px;
+}
+
+.title {
+    unity-font-size: 26px;
+    unity-font-style: bold;
+}
+
+.role {
+    unity-font-size: 16px;
+    color: rgba(230, 234, 240, 0.78);
+}
+
+.subtitle {
+    color: rgba(230, 234, 240, 0.7);
+    unity-font-size: 14px;
+    max-width: 560px;
+}
+
+.heroActions {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.btnPrimary, .btnGhost {
+    min-width: 120px;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-radius: 10px;
+    unity-font-size: 14px;
+}
+
+.btnPrimary {
+    background-color: rgb(139, 208, 255);
+    color: rgb(12, 13, 17);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+}
+
+.btnGhost {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-color: rgba(139, 208, 255, 0.4);
+    color: rgb(230, 234, 240);
+}
+
+.heroMetrics {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.metric {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.04);
+    min-width: 160px;
+}
+
+.metricValue {
+    unity-font-size: 15px;
+    unity-font-style: bold;
+}
+
+.metricLabel {
+    color: rgba(230, 234, 240, 0.7);
+    unity-font-size: 12px;
+}
+
+.tabs {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.tab {
+    padding: 9px 12px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.02);
+    color: rgba(230, 234, 240, 0.72);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+}
+
+.tab:hover, .tab:focus {
+    color: rgb(230, 234, 240);
+    background-color: rgba(139, 208, 255, 0.12);
+}
+
+.tab.is-active, .tab.active, .tab:checked {
+    color: rgb(12, 13, 17);
+    background-color: rgb(139, 208, 255);
+}
+
+.content {
+    flex-grow: 1;
+}
+
+.scroll {
+    padding: 0;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.section {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sectionTitle {
+    unity-font-size: 18px;
+    unity-font-style: bold;
+}
+
+.sectionText {
+    color: rgba(230, 234, 240, 0.72);
+}
+
+.featureGrid, .cardGrid, .contactGrid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.featureCard, .card, .contactCard {
+    padding: 14px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.04);
+    flex-grow: 1;
+    min-width: 220px;
+}
+
+.card {
+    align-items: flex-start;
+}
+
+.cardTitle, .featureTitle, .contactLabel {
+    unity-font-size: 15px;
+    unity-font-style: bold;
+}
+
+.cardMeta, .featureText, .contactValue {
+    color: rgba(230, 234, 240, 0.72);
+    unity-font-size: 13px;
+}
+
+.timeline {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.timelineItem {
+    padding: 14px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.04);
+    gap: 6px;
+}
+
+.timelineRole {
+    unity-font-size: 15px;
+    unity-font-style: bold;
+}
+
+.timelineCompany, .timelineDate {
+    color: rgba(230, 234, 240, 0.7);
+    unity-font-size: 12px;
+}
+
+.timelineBullets {
+    flex-direction: column;
+    gap: 4px;
+}
+
+.timelineBullet {
+    color: rgba(230, 234, 240, 0.72);
+    unity-font-size: 13px;
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>{{{ PRODUCT_NAME }}}</title>
+
+  <link rel="stylesheet" href="TemplateData/style.css" />
+  <link rel="stylesheet" href="TemplateData/portfoliohub.css" />
+  <script defer src="TemplateData/portfoliohub.js"></script>
+</head>
+
+<body>
+  <!-- Unity WebGL container (Hub) -->
+  <div id="unity-container" class="unity-desktop">
+    <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="-1"></canvas>
+    <div id="unity-loading-bar">
+      <div id="unity-logo"></div>
+      <div id="unity-progress-bar-empty">
+        <div id="unity-progress-bar-full"></div>
+      </div>
+    </div>
+    <div id="unity-warning"></div>
+  </div>
+
+  <!-- Overlay for project builds (iframe). Windowed by default, user can fullscreen. -->
+  <div id="ph-overlay" aria-hidden="true">
+    <div id="ph-panel" role="dialog" aria-modal="true" aria-label="Project demo">
+      <div id="ph-toolbar">
+        <div id="ph-title">Demo</div>
+        <div id="ph-spacer"></div>
+        <button id="ph-btn-fullscreen" type="button" title="Fullscreen">Fullscreen</button>
+        <button id="ph-btn-close" type="button" title="Close">Close</button>
+      </div>
+      <div id="ph-frame-wrap">
+        <iframe id="ph-iframe" title="Project demo" allow="fullscreen" allowfullscreen></iframe>
+        <div id="ph-iframe-loading" aria-hidden="true">Loading…</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Unity WebGL standard loader bootstrapping
+    var container = document.querySelector("#unity-container");
+    var canvas = document.querySelector("#unity-canvas");
+    var loadingBar = document.querySelector("#unity-loading-bar");
+    var progressBarFull = document.querySelector("#unity-progress-bar-full");
+    var warningBanner = document.querySelector("#unity-warning");
+
+    function unityShowBanner(msg, type) {
+      function updateBannerVisibility() {
+        warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      }
+      var div = document.createElement('div');
+      div.innerHTML = msg;
+      warningBanner.appendChild(div);
+      if (type == 'error') div.style = 'background: red; padding: 10px;';
+      else {
+        if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+        setTimeout(function () {
+          warningBanner.removeChild(div);
+          updateBannerVisibility();
+        }, 5000);
+      }
+      updateBannerVisibility();
+    }
+
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "{{{ COMPANY_NAME }}}",
+      productName: "{{{ PRODUCT_NAME }}}",
+      productVersion: "{{{ PRODUCT_VERSION }}}",
+      showBanner: unityShowBanner,
+    };
+
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      container.className = "unity-mobile";
+      config.devicePixelRatio = 1;
+    }
+
+    loadingBar.style.display = "block";
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = () => {
+      createUnityInstance(canvas, config, (progress) => {
+        progressBarFull.style.width = 100 * progress + "%";
+      }).then((unityInstance) => {
+        loadingBar.style.display = "none";
+        window.unityHubInstance = unityInstance;
+        // Now JS bridge can SendMessage back into Unity.
+      }).catch((message) => {
+        console.error(message);
+        // Friendly hint for the most common failure mode on Windows browsers.
+        if (typeof message === 'string' && message.indexOf('GLctx') !== -1) {
+          unityShowBanner(
+            'WebGL context creation failed. Check browser hardware acceleration and GPU drivers, then reload.',
+            'error'
+          );
+        } else {
+          unityShowBanner(message, 'error');
+        }
+      });
+    };
+
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

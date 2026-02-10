@@ -1,0 +1,140 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Hub/Hub.uss?fileID=7433441132597879392&amp;guid=879d7b1a78a76d8488155af9623058e1&amp;type=3#Hub"/>
+    <ui:VisualElement name="root" class="app">
+        <ui:VisualElement name="container" class="container">
+
+            <ui:VisualElement name="hero" class="hero">
+                <ui:VisualElement class="heroBody">
+                    <ui:VisualElement class="heroText">
+                        <ui:Label name="title" text="Juan Ibargoitia" class="title" />
+                        <ui:Label name="role" text="Principal Unity Engineer" class="role" />
+                        <ui:Label name="subtitle" text="Designing performant realtime 3D systems with clarity, simplicity, and reliable delivery." class="subtitle" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="heroActions">
+                        <ui:Button text="Open demo" class="btnPrimary" />
+                        <ui:Button text="Contact" class="btnGhost" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="heroMetrics">
+                    <ui:VisualElement class="metric">
+                        <ui:Label text="6+" class="metricValue" />
+                        <ui:Label text="Years in realtime 3D" class="metricLabel" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="metric">
+                        <ui:Label text="PC · PS5 · WebGL" class="metricValue" />
+                        <ui:Label text="Shipped platforms" class="metricLabel" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="metric">
+                        <ui:Label text="Systems &amp; Rendering" class="metricValue" />
+                        <ui:Label text="Perf, tools, sim" class="metricLabel" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="tabs" class="tabs">
+                <ui:Button name="tab-about" text="Overview" class="tab" />
+                <ui:Button name="tab-portfolio" text="Demos" class="tab" />
+                <ui:Button name="tab-work" text="Experience" class="tab" />
+                <ui:Button name="tab-contact" text="Contact" class="tab" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="content" class="content">
+                <ui:ScrollView name="scroll" class="scroll">
+
+                    <ui:VisualElement name="section-about" class="section">
+                        <ui:Label text="Core focus" class="sectionTitle" />
+                        <ui:Label text="Systems, rendering, performance, and tooling to keep builds stable and fast." class="sectionText" />
+
+                        <ui:VisualElement class="featureGrid">
+                            <ui:VisualElement class="featureCard">
+                                <ui:Label text="Systems Architecture" class="featureTitle" />
+                                <ui:Label text="Editor extensions, automation, CI/CD, and workflow guardrails for teams." class="featureText" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="featureCard">
+                                <ui:Label text="Performance" class="featureTitle" />
+                                <ui:Label text="CPU/GPU profiling, budgets, regression tracking, and instrumentation." class="featureText" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="featureCard">
+                                <ui:Label text="Rendering" class="featureTitle" />
+                                <ui:Label text="URP/HDRP, shaders, VFX, believable visuals under constraints." class="featureText" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="featureCard">
+                                <ui:Label text="Simulation" class="featureTitle" />
+                                <ui:Label text="Physics-driven scenarios, training sims, realtime viz with domain experts." class="featureText" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="section-portfolio" class="section">
+                        <ui:Label text="WebGL demos" class="sectionTitle" />
+                        <ui:Label text="Launch playable slices without leaving the hub." class="sectionText" />
+                        <ui:VisualElement name="cards" class="cardGrid">
+                            <ui:Button name="card-project-1" class="card">
+                                <ui:Label text="The Silent Swan" class="cardTitle" />
+                                <ui:Label text="Narrative exploration · PC/PS5" class="cardMeta" />
+                            </ui:Button>
+                            <ui:Button name="card-project-2" class="card">
+                                <ui:Label text="Immersive Sim Toolkit" class="cardTitle" />
+                                <ui:Label text="Editor + runtime systems" class="cardMeta" />
+                            </ui:Button>
+                            <ui:Button name="card-project-3" class="card">
+                                <ui:Label text="Realtime Viz Lab" class="cardTitle" />
+                                <ui:Label text="Rendering + profiling" class="cardMeta" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="section-work" class="section">
+                        <ui:Label text="Experience" class="sectionTitle" />
+                        <ui:Label text="Impact with production teams." class="sectionText" />
+                        <ui:VisualElement class="timeline">
+                            <ui:VisualElement class="timelineItem">
+                                <ui:Label text="Unity Visual Innovation Engineer" class="timelineRole" />
+                                <ui:Label text="Lander Simulation &amp; Training Solutions · San Sebastian" class="timelineCompany" />
+                                <ui:Label text="Mar 2024 — Present" class="timelineDate" />
+                                <ui:VisualElement class="timelineBullets">
+                                    <ui:Label text="Built custom editor tools and runtime systems for high-fidelity simulation." class="timelineBullet" />
+                                    <ui:Label text="Set performance budgets and profiling routines to keep scenes shippable." class="timelineBullet" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="timelineItem">
+                                <ui:Label text="Lead Unity Programmer" class="timelineRole" />
+                                <ui:Label text="Praenaris · Pamplona" class="timelineCompany" />
+                                <ui:Label text="Dec 2019 — Dec 2023" class="timelineDate" />
+                                <ui:VisualElement class="timelineBullets">
+                                    <ui:Label text="Directed multi-platform delivery with strong editor UX for designers." class="timelineBullet" />
+                                    <ui:Label text="Balanced fidelity vs performance through continuous profiling." class="timelineBullet" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="section-contact" class="section">
+                        <ui:Label text="Contact" class="sectionTitle" />
+                        <ui:Label text="Open to consulting, mentoring, and Unity engineering partnerships." class="sectionText" />
+                        <ui:VisualElement class="contactGrid">
+                            <ui:VisualElement class="contactCard">
+                                <ui:Label text="Email" class="contactLabel" />
+                                <ui:Label text="juanibargoitia100@gmail.com" class="contactValue" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="contactCard">
+                                <ui:Label text="Phone" class="contactLabel" />
+                                <ui:Label text=" +34 626 826 838" class="contactValue" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="contactCard">
+                                <ui:Label text="LinkedIn" class="contactLabel" />
+                                <ui:Label text="linkedin.com/in/juanibargoitia/" class="contactValue" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="contactCard">
+                                <ui:Label text="Location" class="contactLabel" />
+                                <ui:Label text="Pamplona, Spain" class="contactValue" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                </ui:ScrollView>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,87 @@
+# Netlify config for Unity WebGL (hub + iframe-loaded project builds)
+# Publish directory recommendation: "publish" (see publish/README.md)
+
+[build]
+  publish = "publish"
+
+# Prevent aggressive caching of HTML entrypoints
+[[headers]]
+  for = "/**/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# --- WebAssembly (uncompressed) ---
+[[headers]]
+  for = "/**/*.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# --- WebAssembly (Brotli/Gzip precompressed by Unity) ---
+[[headers]]
+  for = "/**/*.wasm.br"
+  [headers.values]
+    Content-Type = "application/wasm"
+    Content-Encoding = "br"
+    Vary = "Accept-Encoding"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/**/*.wasm.gz"
+  [headers.values]
+    Content-Type = "application/wasm"
+    Content-Encoding = "gzip"
+    Vary = "Accept-Encoding"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# --- Unity data files ---
+[[headers]]
+  for = "/**/*.data"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/**/*.data.br"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Content-Encoding = "br"
+    Vary = "Accept-Encoding"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/**/*.data.gz"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Content-Encoding = "gzip"
+    Vary = "Accept-Encoding"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# --- JavaScript (Unity loader/framework) ---
+[[headers]]
+  for = "/**/*.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/**/*.js.br"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+    Content-Encoding = "br"
+    Vary = "Accept-Encoding"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/**/*.js.gz"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+    Content-Encoding = "gzip"
+    Vary = "Accept-Encoding"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# --- Optional: JSON assets (Unity may emit .json for symbols/debug) ---
+[[headers]]
+  for = "/**/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

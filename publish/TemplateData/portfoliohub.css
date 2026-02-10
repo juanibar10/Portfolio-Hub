@@ -1,0 +1,120 @@
+/* Minimal, readable overlay UI (no framework). */
+
+/* Make the host page fit the viewport (no scrollbars). */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Ensure the Unity canvas always matches the window. */
+#unity-container {
+  position: fixed;
+  inset: 0;
+}
+
+#unity-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ph-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+}
+
+#ph-overlay.ph-open {
+  display: flex;
+}
+
+#ph-panel {
+  width: min(1200px, calc(100vw - 32px));
+  height: min(720px, calc(100vh - 32px));
+  background: #0f1115;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+#ph-toolbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  font-size: 14px;
+  user-select: none;
+}
+
+#ph-title {
+  font-weight: 600;
+}
+
+#ph-spacer {
+  flex: 1;
+}
+
+#ph-toolbar button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#ph-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+#ph-frame-wrap {
+  position: relative;
+  flex: 1;
+  background: #000;
+}
+
+#ph-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+#ph-iframe-loading {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+}
+
+#ph-iframe-loading.ph-loading {
+  display: flex;
+}
+
+/* When panel is in fullscreen, the browser will handle sizing; keep toolbar accessible. */
+:fullscreen #ph-panel {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
